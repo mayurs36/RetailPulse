@@ -15,7 +15,7 @@ A sample FMCG retail dataset:
 | Inventory | 300 |
 | Returns | 100 |
 
-The raw CSVs are included in this repo under **`data/`**, one subfolder per entity (`customers`, `dirty_sales`, `inventory`, `products`, `returns`, `sales`, `stores`). The `dirty_sales/` folder holds the intentionally messy file used for data-quality experiments, and `auto_loader_sales/` / `recovery_lab/` contain the small JSON micro-batches used in the Auto Loader labs (schema evolution, rescued data, failure recovery). In the original project these files live in a Unity Catalog volume (`/Volumes/fmcg_catalog/bronze/raw_files/`).
+The raw CSVs are included in this repo under **`data/`**, one subfolder per entity (`customers`, `dirty_sales`, `inventory`, `products`, `returns`, `sales`, `stores`). The `dirty_sales/` folder holds the intentionally messy file used for data-quality experiments, and `auto_loader_sales/` / `recovery_lab/` contain the small JSON micro-batches used in the Auto Loader labs (schema evolution, rescued data, failure recovery). `retail_landing/` holds the raw CSVs that feed the retail SDP pipeline described below. In the original project these files live in a Unity Catalog volume (`/Volumes/fmcg_catalog/bronze/raw_files/`).
 
 ## Project Map
 
@@ -46,7 +46,7 @@ A second, smaller pipeline built as a **Lakeflow Spark Declarative Pipeline (SDP
 | `retail_data_quality.sql` | `retail_data_quality` | Data-quality metrics over bronze: null/invalid counts per rule |
 | `retail_quarantine.sql` | `retail_quarantine` | Rejected rows retained for investigation with a `rejection_reason` breakdown |
 
-Tables publish to catalog `workspace`, schema `default`, on serverless compute.
+Tables publish to catalog `workspace`, schema `default`, on serverless compute. The landing CSVs are included under `data/retail_landing/` — upload them to a UC volume (e.g. `/Volumes/workspace/default/retail_landing/`) to reproduce the run.
 
 ## Reading the Notebooks
 

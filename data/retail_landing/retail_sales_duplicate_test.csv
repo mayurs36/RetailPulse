@@ -1,0 +1,2 @@
+order_id,order_date,customer_id,product_id,product_name,quantity,unit_price,store_city
+1001,2026-12-20,501,11,Laptop Stand,2,899.0,Pune

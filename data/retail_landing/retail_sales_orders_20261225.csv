@@ -1,0 +1,4 @@
+order_id,order_date,customer_id,product_id,product_name,quantity,unit_price,store_city
+1011,2026-12-25,510,18,Portable SSD,1,4299.0,Pune
+1012,2026-12-25,511,19,Mechanical Keyboard,1,3499.0,Mumbai
+1013,2026-12-25,512,15,Monitor,2,8999.0,Bengaluru

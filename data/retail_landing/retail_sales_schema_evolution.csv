@@ -1,0 +1,5 @@
+order_id,order_date,customer_id,product_id,product_name,quantity,unit_price,store_city,payment_method
+1014,2026-12-26,513,11,Laptop Stand,1,899.0,Pune,UPI
+1015,2026-12-26,514,12,Wireless Mouse,2,649.0,Mumbai,Credit Card
+1016,2026-12-26,515,15,Monitor,1,8999.0,Bengaluru,Debit Card
+1017,2026-12-26,516,13,USB-C Hub,1,1499.0,Nashik,Cash
