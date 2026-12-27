@@ -1,0 +1,121 @@
+customer_id,customer_name,city,state,segment
+C0001,Customer 001,Bengaluru,Madhya Pradesh,Wholesale
+C0002,Customer 002,Bengaluru,Karnataka,Wholesale
+C0003,Customer 003,Nagpur,Telangana,Retail
+C0004,Customer 004,Mumbai,Maharashtra,Online
+C0005,Customer 005,Hyderabad,Gujarat,Retail
+C0006,Customer 006,Bengaluru,Telangana,Wholesale
+C0007,Customer 007,Indore,Karnataka,Online
+C0008,Customer 008,Mumbai,Gujarat,Online
+C0009,Customer 009,Surat,Gujarat,Wholesale
+C0010,Customer 010,Pune,Madhya Pradesh,Online
+C0011,Customer 011,Pune,Maharashtra,Retail
+C0012,Customer 012,Surat,Maharashtra,Wholesale
+C0013,Customer 013,Pune,Karnataka,Distributor
+C0014,Customer 014,Bengaluru,Gujarat,Retail
+C0015,Customer 015,Bengaluru,Karnataka,Wholesale
+C0016,Customer 016,Nashik,Madhya Pradesh,Wholesale
+C0017,Customer 017,Hyderabad,Gujarat,Online
+C0018,Customer 018,Hyderabad,Telangana,Retail
+C0019,Customer 019,Surat,Maharashtra,Wholesale
+C0020,Customer 020,Mumbai,Madhya Pradesh,Retail
+C0021,Customer 021,Nagpur,Karnataka,Wholesale
+C0022,Customer 022,Nagpur,Maharashtra,Retail
+C0023,Customer 023,Indore,Gujarat,Distributor
+C0024,Customer 024,Nashik,Karnataka,Retail
+C0025,Customer 025,Nagpur,Gujarat,Retail
+C0026,Customer 026,Nashik,Madhya Pradesh,Online
+C0027,Customer 027,Indore,Gujarat,Retail
+C0028,Customer 028,Indore,Maharashtra,Retail
+C0029,Customer 029,Hyderabad,Telangana,Distributor
+C0030,Customer 030,Pune,Maharashtra,Online
+C0031,Customer 031,Mumbai,Karnataka,Wholesale
+C0032,Customer 032,Pune,Telangana,Online
+C0033,Customer 033,Bengaluru,Karnataka,Retail
+C0034,Customer 034,Hyderabad,Madhya Pradesh,Distributor
+C0035,Customer 035,Nashik,Madhya Pradesh,Wholesale
+C0036,Customer 036,Bengaluru,Maharashtra,Online
+C0037,Customer 037,Mumbai,Gujarat,Retail
+C0038,Customer 038,Mumbai,Madhya Pradesh,Retail
+C0039,Customer 039,Pune,Karnataka,Wholesale
+C0040,Customer 040,Nagpur,Telangana,Retail
+C0041,Customer 041,Pune,Telangana,Wholesale
+C0042,Customer 042,Indore,Madhya Pradesh,Online
+C0043,Customer 043,Indore,Gujarat,Online
+C0044,Customer 044,Nashik,Karnataka,Wholesale
+C0045,Customer 045,Nashik,Karnataka,Retail
+C0046,Customer 046,Bengaluru,Maharashtra,Distributor
+C0047,Customer 047,Pune,Telangana,Wholesale
+C0048,Customer 048,Bengaluru,Karnataka,Retail
+C0049,Customer 049,Mumbai,Gujarat,Wholesale
+C0050,Customer 050,Mumbai,Karnataka,Wholesale
+C0051,Customer 051,Nashik,Telangana,Distributor
+C0052,Customer 052,Nashik,Karnataka,Online
+C0053,Customer 053,Surat,Madhya Pradesh,Retail
+C0054,Customer 054,Nashik,Madhya Pradesh,Retail
+C0055,Customer 055,Nagpur,Maharashtra,Retail
+C0056,Customer 056,Nagpur,Telangana,Retail
+C0057,Customer 057,Bengaluru,Gujarat,Retail
+C0058,Customer 058,Indore,Karnataka,Retail
+C0059,Customer 059,Surat,Gujarat,Retail
+C0060,Customer 060,Indore,Maharashtra,Retail
+C0061,Customer 061,Bengaluru,Maharashtra,Distributor
+C0062,Customer 062,Nashik,Karnataka,Distributor
+C0063,Customer 063,Nagpur,Gujarat,Online
+C0064,Customer 064,Bengaluru,Telangana,Retail
+C0065,Customer 065,Nagpur,Gujarat,Wholesale
+C0066,Customer 066,Nashik,Maharashtra,Online
+C0067,Customer 067,Bengaluru,Telangana,Wholesale
+C0068,Customer 068,Pune,Gujarat,Distributor
+C0069,Customer 069,Mumbai,Madhya Pradesh,Retail
+C0070,Customer 070,Pune,Karnataka,Wholesale
+C0071,Customer 071,Indore,Telangana,Wholesale
+C0072,Customer 072,Mumbai,Telangana,Online
+C0073,Customer 073,Mumbai,Madhya Pradesh,Distributor
+C0074,Customer 074,Hyderabad,Telangana,Retail
+C0075,Customer 075,Mumbai,Maharashtra,Retail
+C0076,Customer 076,Indore,Madhya Pradesh,Retail
+C0077,Customer 077,Mumbai,Gujarat,Distributor
+C0078,Customer 078,Mumbai,Maharashtra,Wholesale
+C0079,Customer 079,Nashik,Gujarat,Online
+C0080,Customer 080,Nashik,Karnataka,Retail
+C0081,Customer 081,Hyderabad,Gujarat,Retail
+C0082,Customer 082,Nashik,Telangana,Retail
+C0083,Customer 083,Hyderabad,Madhya Pradesh,Retail
+C0084,Customer 084,Pune,Maharashtra,Online
+C0085,Customer 085,Nashik,Maharashtra,Online
+C0086,Customer 086,Indore,Gujarat,Retail
+C0087,Customer 087,Hyderabad,Madhya Pradesh,Online
+C0088,Customer 088,Mumbai,Madhya Pradesh,Distributor
+C0089,Customer 089,Surat,Madhya Pradesh,Distributor
+C0090,Customer 090,Surat,Maharashtra,Wholesale
+C0091,Customer 091,Mumbai,Maharashtra,Retail
+C0092,Customer 092,Nashik,Maharashtra,Online
+C0093,Customer 093,Bengaluru,Telangana,Distributor
+C0094,Customer 094,Mumbai,Telangana,Retail
+C0095,Customer 095,Nagpur,Karnataka,Retail
+C0096,Customer 096,Nagpur,Telangana,Distributor
+C0097,Customer 097,Nagpur,Telangana,Retail
+C0098,Customer 098,Surat,Telangana,Retail
+C0099,Customer 099,Pune,Telangana,Retail
+C0100,Customer 100,Bengaluru,Gujarat,Retail
+C0101,Customer 101,Nagpur,Madhya Pradesh,Online
+C0102,Customer 102,Bengaluru,Madhya Pradesh,Online
+C0103,Customer 103,Mumbai,Gujarat,Wholesale
+C0104,Customer 104,Hyderabad,Maharashtra,Retail
+C0105,Customer 105,Indore,Gujarat,Retail
+C0106,Customer 106,Hyderabad,Maharashtra,Distributor
+C0107,Customer 107,Mumbai,Gujarat,Distributor
+C0108,Customer 108,Mumbai,Gujarat,Online
+C0109,Customer 109,Nagpur,Maharashtra,Retail
+C0110,Customer 110,Indore,Gujarat,Retail
+C0111,Customer 111,Hyderabad,Telangana,Wholesale
+C0112,Customer 112,Pune,Maharashtra,Distributor
+C0113,Customer 113,Mumbai,Telangana,Retail
+C0114,Customer 114,Hyderabad,Maharashtra,Wholesale
+C0115,Customer 115,Bengaluru,Gujarat,Retail
+C0116,Customer 116,Bengaluru,Telangana,Online
+C0117,Customer 117,Nashik,Karnataka,Retail
+C0118,Customer 118,Surat,Gujarat,Retail
+C0119,Customer 119,Nagpur,Madhya Pradesh,Wholesale
+C0120,Customer 120,Surat,Karnataka,Distributor

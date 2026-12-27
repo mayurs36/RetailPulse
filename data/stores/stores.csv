@@ -1,0 +1,16 @@
+store_id,store_name,city,channel
+S001,Store 01,Pune,General Trade
+S002,Store 02,Surat,Modern Trade
+S003,Store 03,Nashik,General Trade
+S004,Store 04,Nagpur,Modern Trade
+S005,Store 05,Nashik,Modern Trade
+S006,Store 06,Nagpur,General Trade
+S007,Store 07,Pune,Modern Trade
+S008,Store 08,Nashik,E-commerce
+S009,Store 09,Indore,E-commerce
+S010,Store 10,Nashik,General Trade
+S011,Store 11,Indore,Modern Trade
+S012,Store 12,Indore,Modern Trade
+S013,Store 13,Pune,E-commerce
+S014,Store 14,Surat,E-commerce
+S015,Store 15,Indore,Modern Trade

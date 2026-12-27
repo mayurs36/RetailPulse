@@ -15,7 +15,7 @@ A sample FMCG retail dataset:
 | Inventory | 300 |
 | Returns | 100 |
 
-Raw CSVs live in a Unity Catalog volume (`/Volumes/fmcg_catalog/bronze/raw_files/`) with one subfolder per entity, plus a `dirty_sales/` folder used for data-quality experiments.
+The raw CSVs are included in this repo under **`data/`**, one subfolder per entity (`customers`, `dirty_sales`, `inventory`, `products`, `returns`, `sales`, `stores`). The `dirty_sales/` folder holds the intentionally messy file used for data-quality experiments. In the original project these files live in a Unity Catalog volume (`/Volumes/fmcg_catalog/bronze/raw_files/`).
 
 ## Project Map
 
@@ -47,7 +47,7 @@ To reuse them in Databricks: **Workspace → Import** a file (source format is a
 
 * A Databricks workspace (Unity Catalog enabled).
 * A catalog (e.g. `fmcg_catalog`) with `bronze`, `silver`, `gold` schemas.
-* The raw CSVs placed in a UC volume as above.
+* The raw CSVs from `data/` uploaded into a UC volume (e.g. `/Volumes/fmcg_catalog/bronze/raw_files/`) to reproduce the bronze loads.
 
 ## Highlights
 
