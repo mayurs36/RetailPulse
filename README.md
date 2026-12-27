@@ -53,4 +53,4 @@ To reuse them in Databricks: **Workspace → Import** a file (source format is a
 
 * Real data-quality work: dirty sales rows quarantined and repaired (rescued data, schema evolution).
 * Full medallion pipeline with row-count validation at every layer.
-* Power BI hand-off views (`vw_sales_detail`, `vw_monthly_sales`).
+* Power BI hand-off views (`vw_sales_detail`, `vw_monthly_sales`)
