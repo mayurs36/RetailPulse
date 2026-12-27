@@ -1,0 +1,67 @@
+-- Databricks notebook source
+-- DBTITLE 1,Partition management concept
+-- MAGIC %md
+-- MAGIC # Spark Performance — Partition Management
+-- MAGIC
+-- MAGIC **Concept.** Spark splits every DataFrame into **partitions** — the units of parallel work,
+-- MAGIC one task each. Too few partitions = idle cores; too many = scheduling overhead; skewed
+-- MAGIC partitions = one task runs while the rest wait. Managing partition count is managing
+-- MAGIC parallelism itself.
+-- MAGIC
+-- MAGIC ## The three operations compared
+-- MAGIC
+-- MAGIC | Operation | What it does | Shuffle? | Use when |
+-- MAGIC |---|---|---|---|
+-- MAGIC | `repartition(n, col)` | Redistribute data across n partitions (hash by col, co-locating keys) | **Yes** | Pre-joining/aggregating by a key, or increasing parallelism |
+-- MAGIC | `repartition(n)` | Evenly spread rows across n partitions | Yes | Increasing parallelism without a key |
+-- MAGIC | `coalesce(n)` | Merge partitions without moving data across the network | **No** | *Reducing* partitions (e.g. before writing small files) |
+-- MAGIC
+-- MAGIC ## Rules of thumb
+-- MAGIC
+-- MAGIC - Aim for partitions of roughly 100–200 MB each.
+-- MAGIC - Never coalesce *up* to more partitions than you have — it can't; use repartition.
+-- MAGIC - Watch partition counts after wide transformations — that's where skew bites.
+-- MAGIC
+-- MAGIC The cell below demonstrates all three on `gold.fact_sales` and prints the partition counts
+-- MAGIC before and after, so you can see each effect directly.
+-- MAGIC
+-- MAGIC > 💡 **What you'll learn:** to control Spark's parallelism deliberately instead of accepting
+-- MAGIC > whatever the default gives you.
+
+-- COMMAND ----------
+
+-- MAGIC %python
+-- MAGIC from pyspark.sql import functions as F
+-- MAGIC
+-- MAGIC df = spark.table("fmcg_catalog.gold.fact_sales")
+-- MAGIC
+-- MAGIC def num_partitions(d):
+-- MAGIC     return d.select(F.spark_partition_id()).distinct().count()
+-- MAGIC
+-- MAGIC print("Original partitions:", num_partitions(df))
+-- MAGIC
+-- MAGIC df_repartitioned = df.repartition(8, "store_id")
+-- MAGIC
+-- MAGIC print("After repartition:", num_partitions(df_repartitioned))
+-- MAGIC
+-- MAGIC df_coalesced = df_repartitioned.coalesce(2)
+-- MAGIC
+-- MAGIC print("After coalesce:", num_partitions(df_coalesced))
+
+-- COMMAND ----------
+
+-- DBTITLE 1,Reading the partition results
+-- MAGIC %md
+-- MAGIC **Reading the results**
+-- MAGIC
+-- MAGIC - **Original: 1 partition** — fact_sales is one small Delta file, so Spark reads it as
+-- MAGIC   one task. Fine for 2,500 rows; a disaster for 2.5 billion (one core doing all work).
+-- MAGIC - **After `repartition(8, "store_id")`: 6** — we asked for 8 hash-partitions by store,
+-- MAGIC   but Spark's Adaptive Query Execution may coalesce small adjacent partitions, so the
+-- MAGIC   *effective* count landed at 6. The lesson: requested ≠ final — always measure.
+-- MAGIC - **After `coalesce(2)`: 2** — merged back down with no shuffle, just cheap partition
+-- MAGIC   consolidation on the same executors.
+-- MAGIC
+-- MAGIC The `spark_partition_id()` trick counts *actual* partitions by tagging every row with
+-- MAGIC its partition number — a handy diagnostic you can run on any DataFrame to check
+-- MAGIC parallelism and skew.

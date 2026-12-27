@@ -1,2 +1,56 @@
-# RetailPulse
-Automated FMCG ETL pipeline
+# RetailPulse — FMCG Data on Databricks (15-Day Learning Project)
+
+An end-to-end **FMCG (Fast-Moving Consumer Goods) retail data platform** built on Databricks, step by step over 15 days — from raw CSV files to business-ready analytics, using the **medallion architecture** (Bronze → Silver → Gold).
+
+## Dataset
+
+A sample FMCG retail dataset:
+
+| Entity | Rows |
+| --- | --- |
+| Sales | 2,500 |
+| Customers | 120 |
+| Products | 60 |
+| Stores | 15 |
+| Inventory | 300 |
+| Returns | 100 |
+
+Raw CSVs live in a Unity Catalog volume (`/Volumes/fmcg_catalog/bronze/raw_files/`) with one subfolder per entity, plus a `dirty_sales/` folder used for data-quality experiments.
+
+## Project Map
+
+| Folder | What it covers |
+| --- | --- |
+| `00_environment_check` | Project overview, environment setup and validation |
+| `01_Bronze_Layer` | Typed Delta tables + `COPY INTO` loads from the raw volume, with validation checks |
+| `02_silver_layer` | Per-entity cleaning (customers, products, stores, inventory, returns) and a silver quality audit |
+| `03_gold_layer` | Dimension & fact tables, business summary, KPI report, Power BI preparation |
+| `04_power_bi` | Gold views for Power BI (Import vs DirectQuery, connection walkthrough) |
+| `05_delta_lake` | Delta Lake fundamentals, schema enforcement & evolution, OPTIMIZE/VACUUM |
+| `06_incremental_processing` | Incremental loads with checkpoints |
+| `07_cdc` | Change Data Capture fundamentals |
+| `08_scd` | SCD Type 1 and Type 2 |
+| `09_auto_loader` | Auto Loader: fundamentals, schema evolution, rescued data, quarantine, monitoring, failure recovery |
+| `10_databricks_workflows` | Jobs / workflow fundamentals |
+| `11_spark_performance` | Query execution plans, partition management |
+
+## Reading the Notebooks
+
+The notebooks are exported in **Databricks source format**:
+
+* `.sql` files use `-- COMMAND ----------` cell separators; markdown cells are marked `-- MAGIC %md`.
+* `.py` files use `# COMMAND ----------` and `# MAGIC %md`.
+
+To reuse them in Databricks: **Workspace → Import** a file (source format is auto-detected), or commit them to a Repo.
+
+## Requirements
+
+* A Databricks workspace (Unity Catalog enabled).
+* A catalog (e.g. `fmcg_catalog`) with `bronze`, `silver`, `gold` schemas.
+* The raw CSVs placed in a UC volume as above.
+
+## Highlights
+
+* Real data-quality work: dirty sales rows quarantined and repaired (rescued data, schema evolution).
+* Full medallion pipeline with row-count validation at every layer.
+* Power BI hand-off views (`vw_sales_detail`, `vw_monthly_sales`).
