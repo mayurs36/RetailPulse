@@ -15,7 +15,7 @@ A sample FMCG retail dataset:
 | Inventory | 300 |
 | Returns | 100 |
 
-The raw CSVs are included in this repo under **`data/`**, one subfolder per entity (`customers`, `dirty_sales`, `inventory`, `products`, `returns`, `sales`, `stores`). The `dirty_sales/` folder holds the intentionally messy file used for data-quality experiments. In the original project these files live in a Unity Catalog volume (`/Volumes/fmcg_catalog/bronze/raw_files/`).
+The raw CSVs are included in this repo under **`data/`**, one subfolder per entity (`customers`, `dirty_sales`, `inventory`, `products`, `returns`, `sales`, `stores`). The `dirty_sales/` folder holds the intentionally messy file used for data-quality experiments, and `auto_loader_sales/` / `recovery_lab/` contain the small JSON micro-batches used in the Auto Loader labs (schema evolution, rescued data, failure recovery). In the original project these files live in a Unity Catalog volume (`/Volumes/fmcg_catalog/bronze/raw_files/`).
 
 ## Project Map
 

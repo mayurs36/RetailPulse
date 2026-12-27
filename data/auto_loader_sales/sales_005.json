@@ -1,0 +1,2 @@
+{"transaction_id": "AL009", "product_id": "P009", "store_id": "S009", "quantity": "INVALID", "sales_amount": 500.0, "discount_amount": 50.0, "customer_feedback": "Good"}
+{"transaction_id": "AL010", "product_id": "P010", "store_id": "S010", "quantity": 5, "sales_amount": 600.0, "discount_amount": 60.0, "customer_feedback": "Excellent"}

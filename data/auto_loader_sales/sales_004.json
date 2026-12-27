@@ -1,0 +1,2 @@
+{"transaction_id": "AL007", "product_id": "P007", "store_id": "S007", "quantity": 3, "sales_amount": 300.0, "discount_amount": 30.0}
+{"transaction_id": "AL008", "product_id": "P008", "store_id": "S008", "quantity": 4, "sales_amount": 400.0, "discount_amount": 40.0}
