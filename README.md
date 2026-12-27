@@ -34,6 +34,20 @@ The raw CSVs are included in this repo under **`data/`**, one subfolder per enti
 | `10_databricks_workflows` | Jobs / workflow fundamentals |
 | `11_spark_performance` | Query execution plans, partition management |
 
+## Retail Pipeline (Spark Declarative Pipeline)
+
+A second, smaller pipeline built as a **Lakeflow Spark Declarative Pipeline (SDP)** — one streaming ingestion table and four materialized views. Code lives in `retail_pipeline/`:
+
+| File | Dataset | What it does |
+| --- | --- | --- |
+| `employee_bronze.sql` | `retail_bronze` (streaming table) | Auto Loader ingestion of raw order CSVs from a UC volume (`/Volumes/workspace/default/retail_landing/`), with type inference and schema evolution (`addNewColumns`) |
+| `retail_silver.sql` | `retail_silver` | Cleaning: dedup by `order_id` (latest wins), validity filters (null/positive checks, no rescued data), payment-method whitelist, `total_amount = ROUND(quantity × unit_price, 2)` |
+| `retail_gold.sql` | `retail_gold` | Business aggregates by store city × product × payment method: total orders, quantity, revenue, average order value |
+| `retail_data_quality.sql` | `retail_data_quality` | Data-quality metrics over bronze: null/invalid counts per rule |
+| `retail_quarantine.sql` | `retail_quarantine` | Rejected rows retained for investigation with a `rejection_reason` breakdown |
+
+Tables publish to catalog `workspace`, schema `default`, on serverless compute.
+
 ## Reading the Notebooks
 
 The notebooks are exported in **Databricks source format**:
