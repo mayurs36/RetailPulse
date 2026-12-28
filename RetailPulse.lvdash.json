@@ -1,0 +1,951 @@
+{
+  "datasets": [
+    {
+      "name": "fmcg_returns",
+      "displayName": "FMCG Returns",
+      "config": {
+        "version": "1.1",
+        "source": "SELECT\n  r.return_id,\n  r.return_date,\n  r.return_qty,\n  r.return_reason,\n  p.category,\n  p.product_name,\n  s.store_name\nFROM fmcg_catalog.gold.fact_returns AS r\nJOIN fmcg_catalog.gold.dim_product AS p ON r.product_id = p.product_id\nJOIN fmcg_catalog.gold.dim_store AS s ON r.store_id = s.store_id",
+        "dimensions": [
+          {
+            "name": "Return Date",
+            "expr": "return_date"
+          },
+          {
+            "name": "Return Reason",
+            "expr": "return_reason"
+          },
+          {
+            "name": "Category",
+            "expr": "category"
+          },
+          {
+            "name": "Product Name",
+            "expr": "product_name"
+          },
+          {
+            "name": "Store Name",
+            "expr": "store_name"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Units Returned",
+            "expr": "SUM(return_qty)"
+          },
+          {
+            "name": "Returns Count",
+            "expr": "COUNT(1)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fmcg_sales",
+      "displayName": "FMCG Sales",
+      "config": {
+        "version": "1.1",
+        "source": "SELECT\n  f.transaction_id,\n  f.transaction_date,\n  f.quantity,\n  f.unit_price,\n  f.discount_pct,\n  f.sales_amount,\n  f.payment_method,\n  p.product_name,\n  p.category,\n  p.brand,\n  s.store_name,\n  s.city AS store_city,\n  s.channel,\n  c.segment AS customer_segment\nFROM fmcg_catalog.gold.fact_sales AS f\nJOIN fmcg_catalog.gold.dim_product AS p ON f.product_id = p.product_id\nJOIN fmcg_catalog.gold.dim_store AS s ON f.store_id = s.store_id\nJOIN fmcg_catalog.gold.dim_customer AS c ON f.customer_id = c.customer_id",
+        "dimensions": [
+          {
+            "name": "Transaction Date",
+            "expr": "transaction_date"
+          },
+          {
+            "name": "Payment Method",
+            "expr": "payment_method"
+          },
+          {
+            "name": "Category",
+            "expr": "category"
+          },
+          {
+            "name": "Brand",
+            "expr": "brand"
+          },
+          {
+            "name": "Product Name",
+            "expr": "product_name"
+          },
+          {
+            "name": "Store Name",
+            "expr": "store_name"
+          },
+          {
+            "name": "Store City",
+            "expr": "store_city"
+          },
+          {
+            "name": "Channel",
+            "expr": "channel"
+          },
+          {
+            "name": "Customer Segment",
+            "expr": "customer_segment"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Revenue",
+            "expr": "SUM(sales_amount)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "Units Sold",
+            "expr": "SUM(quantity)"
+          },
+          {
+            "name": "Transactions",
+            "expr": "COUNT(1)"
+          },
+          {
+            "name": "Avg Transaction Value",
+            "expr": "SUM(sales_amount) / COUNT(1)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "USD",
+              "abbreviation": "compact"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "e025b35c",
+      "displayName": "FMCG Sales Report",
+      "layout": [
+        {
+          "widget": {
+            "name": "fb0c8bdd",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fmcg_sales",
+                  "fields": [
+                    {
+                      "name": "Category",
+                      "expression": "`Category`"
+                    },
+                    {
+                      "name": "measure(Total Revenue)",
+                      "expression": "MEASURE(`Total Revenue`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Revenue by Category"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Total Revenue)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 12,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "revenue_by_month",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fmcg_sales",
+                  "fields": [
+                    {
+                      "name": "$transaction_date_levels",
+                      "variable": "transaction_date_levels"
+                    },
+                    {
+                      "name": "measure(Total Revenue)",
+                      "expression": "MEASURE(`Total Revenue`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Revenue by Month",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "$transaction_date_levels",
+                  "displayName": "Transaction date",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Total Revenue)",
+                  "displayName": "Revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            },
+            "variables": [
+              {
+                "multiLevelDate": {
+                  "field": "Transaction Date",
+                  "levels": [
+                    {
+                      "level": "yearly"
+                    },
+                    {
+                      "level": "monthly",
+                      "default": true
+                    },
+                    {
+                      "level": "weekly"
+                    },
+                    {
+                      "level": "daily"
+                    }
+                  ]
+                },
+                "name": "transaction_date_levels"
+              }
+            ]
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 8,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_total_revenue",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fmcg_sales",
+                  "fields": [
+                    {
+                      "name": "measure(Total Revenue)",
+                      "expression": "MEASURE(`Total Revenue`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Revenue"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Total Revenue)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_units_sold",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fmcg_sales",
+                  "fields": [
+                    {
+                      "name": "measure(Units Sold)",
+                      "expression": "MEASURE(`Units Sold`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Units Sold"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Units Sold)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_transactions",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fmcg_sales",
+                  "fields": [
+                    {
+                      "name": "measure(Transactions)",
+                      "expression": "MEASURE(`Transactions`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Transactions"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Transactions)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 3,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_avg_transaction",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fmcg_sales",
+                  "fields": [
+                    {
+                      "name": "measure(Avg Transaction Value)",
+                      "expression": "MEASURE(`Avg Transaction Value`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Avg Transaction Value"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Avg Transaction Value)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 0,
+            "width": 3,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "revenue_by_payment_method",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fmcg_sales",
+                  "fields": [
+                    {
+                      "name": "measure(Total Revenue)",
+                      "expression": "MEASURE(`Total Revenue`)"
+                    },
+                    {
+                      "name": "Payment Method",
+                      "expression": "`Payment Method`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Revenue by Payment Method"
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "measure(Total Revenue)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Total Revenue"
+                },
+                "color": {
+                  "fieldName": "Payment Method",
+                  "displayName": "Payment Method",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 4,
+            "width": 4,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "revenue_by_store_city",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fmcg_sales",
+                  "fields": [
+                    {
+                      "name": "Store City",
+                      "expression": "`Store City`"
+                    },
+                    {
+                      "name": "measure(Total Revenue)",
+                      "expression": "MEASURE(`Total Revenue`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Revenue by Store City"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Store City",
+                  "displayName": "Store City",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Total Revenue)",
+                  "displayName": "Total Revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Store City",
+                  "displayName": "Store City",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 12,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "product_performance",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fmcg_sales",
+                  "fields": [
+                    {
+                      "name": "Product Name",
+                      "expression": "`Product Name`"
+                    },
+                    {
+                      "name": "Category",
+                      "expression": "`Category`"
+                    },
+                    {
+                      "name": "measure(Total Revenue)",
+                      "expression": "MEASURE(`Total Revenue`)"
+                    },
+                    {
+                      "name": "measure(Units Sold)",
+                      "expression": "MEASURE(`Units Sold`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Product Performance"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "Product Name"
+                  },
+                  {
+                    "fieldName": "Category"
+                  },
+                  {
+                    "fieldName": "measure(Total Revenue)"
+                  },
+                  {
+                    "fieldName": "measure(Units Sold)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 20,
+            "width": 8,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "returns_by_reason",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fmcg_returns",
+                  "fields": [
+                    {
+                      "name": "Return Reason",
+                      "expression": "`Return Reason`"
+                    },
+                    {
+                      "name": "measure(Units Returned)",
+                      "expression": "MEASURE(`Units Returned`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Units Returned by Reason"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Return Reason",
+                  "displayName": "Return Reason",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Units Returned)",
+                  "displayName": "Units Returned",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Return Reason",
+                  "displayName": "Return Reason",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 20,
+            "width": 4,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "returns_by_category",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fmcg_returns",
+                  "fields": [
+                    {
+                      "name": "Category",
+                      "expression": "`Category`"
+                    },
+                    {
+                      "name": "measure(Units Returned)",
+                      "expression": "MEASURE(`Units Returned`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Units Returned by Category"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Category",
+                  "displayName": "Category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Units Returned)",
+                  "displayName": "Units Returned",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Category",
+                  "displayName": "Category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 28,
+            "width": 6,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "revenue_by_segment",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fmcg_sales",
+                  "fields": [
+                    {
+                      "name": "Customer Segment",
+                      "expression": "`Customer Segment`"
+                    },
+                    {
+                      "name": "measure(Total Revenue)",
+                      "expression": "MEASURE(`Total Revenue`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Revenue by Customer Segment"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Customer Segment",
+                  "displayName": "Customer Segment",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Total Revenue)",
+                  "displayName": "Total Revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Customer Segment",
+                  "displayName": "Customer Segment",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 28,
+            "width": 6,
+            "height": 8
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "16b4d6dd",
+      "displayName": "Untitled page 1",
+      "pageType": "PAGE_TYPE_CANVAS"
+    },
+    {
+      "name": "global_filters",
+      "displayName": "Global Filters",
+      "layout": [
+        {
+          "widget": {
+            "name": "fmcg_date_range",
+            "queries": [
+              {
+                "name": "dashboards/01f20125e5c11ceba9c03dbad05b5591/datasets/01f2028296321dddb79fdd464b6f61dc_Transaction Date",
+                "query": {
+                  "datasetName": "fmcg_sales",
+                  "fields": [
+                    {
+                      "name": "Transaction Date",
+                      "expression": "`Transaction Date`"
+                    },
+                    {
+                      "name": "Transaction Date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Transaction Date Range"
+              },
+              "widgetType": "filter-date-range-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Transaction Date",
+                    "queryName": "dashboards/01f20125e5c11ceba9c03dbad05b5591/datasets/01f2028296321dddb79fdd464b6f61dc_Transaction Date"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "fmcg_category",
+            "queries": [
+              {
+                "name": "dashboards/01f20125e5c11ceba9c03dbad05b5591/datasets/01f2028296321dddb79fdd464b6f61dc_Category",
+                "query": {
+                  "datasetName": "fmcg_sales",
+                  "fields": [
+                    {
+                      "name": "Category",
+                      "expression": "`Category`"
+                    },
+                    {
+                      "name": "Category_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f20125e5c11ceba9c03dbad05b5591/datasets/01f2028295f1132faae81c25754cfe8f_Category",
+                "query": {
+                  "datasetName": "fmcg_returns",
+                  "fields": [
+                    {
+                      "name": "Category",
+                      "expression": "`Category`"
+                    },
+                    {
+                      "name": "Category_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Category",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Category",
+                    "queryName": "dashboards/01f20125e5c11ceba9c03dbad05b5591/datasets/01f2028296321dddb79fdd464b6f61dc_Category"
+                  },
+                  {
+                    "fieldName": "Category",
+                    "queryName": "dashboards/01f20125e5c11ceba9c03dbad05b5591/datasets/01f2028295f1132faae81c25754cfe8f_Category"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 1,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
